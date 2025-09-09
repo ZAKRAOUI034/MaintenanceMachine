@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Gestion Maintenance Machines</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/flatpickr/4.6.13/flatpickr.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <!-- Sélecteur rôle amélioré avec mot de passe -->
+  <!-- Sélecteur rôle horizontal stylé -->
+<div class="role-selector" id="roleSelector">
+    <div class="role-selector-container horizontal">
+      <button class="back-button" onclick="goToHomePage()">
+        <i class="fas fa-arrow-left"></i>
+        Retour
+      </button>
+      
+      <div class="role-selector-header">
+        <h1 class="role-selector-title">
+          <i class="fas fa-lock"></i> Connexion à GMA
+        </h1>
+        <p class="role-selector-subtitle">Sélectionnez votre profil pour continuer</p>
+      </div>
+      
+      <div class="role-buttons-horizontal">
+        <div class="role-option-horizontal">
+          <button class="role-button-horizontal" onclick="showPasswordPrompt('operateur')">
+            <div class="role-icon-wrapper">
+              <i class="fas fa-user-cog"></i>
+            </div>
+            <div class="role-content">
+              <h3>Opérateur</h3>
+              <p>Accès au module de maintenance opérationnelle</p>
+              <div class="role-features">
+                <span><i class="fas fa-check"></i> Saisie interventions</span>
+                <span><i class="fas fa-check"></i> Consultation planning</span>
+                <span><i class="fas fa-check"></i> Signalement problèmes</span>
+              </div>
+            </div>
+            <div class="role-arrow">
+              <i class="fas fa-chevron-right"></i>
+            </div>
+          </button>
+        </div>
+        
+        <div class="role-option-horizontal">
+          <button class="role-button-horizontal" onclick="showPasswordPrompt('superviseur')">
+            <div class="role-icon-wrapper supervisor">
+              <i class="fas fa-user-tie"></i>
+            </div>
+            <div class="role-content">
+              <h3>Superviseur</h3>
+              <p>Accès complet au panel d'administration</p>
+              <div class="role-features">
+                <span><i class="fas fa-check"></i> Gestion machines</span>
+                <span><i class="fas fa-check"></i> Statistiques avancées</span>
+                <span><i class="fas fa-check"></i> Export rapports</span>
+              </div>
+            </div>
+            <div class="role-arrow">
+              <i class="fas fa-chevron-right"></i>
+            </div>
+          </button>
+        </div>
+      </div>
+  
+      <div class="role-selector-footer">
+        <p>Version 2.1.0 • <a href="#" onclick="return false">Aide à la connexion</a></p>
+      </div>
+    </div>
+  </div>
+
+  <header class="app-header">
+    <div class="header-content">
+      <h1><i class="fas fa-cogs"></i> Gestion Maintenance Machines</h1>
+      <div class="header-info">
+        <span id="currentRoleIndicator"></span>
+        <button class="btn btn-secondary btn-sm" onclick="resetRole()">
+          <i class="fas fa-sync-alt"></i> Changer de rôle
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="app-container">
+    <!-- Section machines -->
+    <aside class="machine-section">
+      <div class="machine-list-container">
+        <div class="machine-list-header">
+          <h2><i class="fas fa-server"></i> Machines</h2>
+          <button class="btn btn-primary btn-sm" id="addMachineBtn">
+            <i class="fas fa-plus"></i> Ajouter
+          </button>
+        </div>
+        
+        <div class="machine-list-filters">
+          <div class="search-box">
+            <input type="text" id="machineSearch" placeholder="Rechercher une machine...">
+            <span class="search-icon"><i class="fas fa-search"></i></span>
+          </div>
+          <select id="machineFilter" class="form-select">
+            <option value="all">Toutes les machines</option>
+            <option value="with-ops">Avec opérations</option>
+            <option value="without-ops">Sans opérations</option>
+          </select>
+        </div>
+        
+        <div class="machine-list-content">
+          <ul class="machine-list" id="machineList"></ul>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Section maintenance -->
+    <section class="maintenance-section hidden" id="maintenanceSection">
+      <div class="maintenance-header">
+        <div>
+          <h2 class="maintenance-title" id="currentMachineTitle">
+            <i class="fas fa-tools"></i> Maintenance
+          </h2>
+          <div class="machine-details">
+            <div class="machine-detail-item">
+              <span class="detail-label">Machine</span>
+              <span class="detail-value" id="machineNameDisplay"></span>
+            </div>
+            <div class="machine-detail-item">
+              <span class="detail-label">ID/N°serie</span>
+              <span class="detail-value" id="machineIdDisplay"></span>
+            </div>
+            <div class="machine-detail-item">
+              <span class="detail-label">Dernière maintenance</span>
+              <span class="detail-value" id="lastMaintenanceDate"></span>
+            </div>
+          </div>
+        </div>
+        <button class="btn btn-primary" id="addOperationBtn">
+          <i class="fas fa-plus"></i> Nouvelle opération
+        </button>
+      </div>
+
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="preventive">
+          <i class="fas fa-shield-alt"></i> Préventives
+        </button>
+        <button class="tab-btn" data-tab="corrective">
+          <i class="fas fa-wrench"></i> Correctives
+        </button>
+        <button class="tab-btn" data-tab="statistics">
+          <i class="fas fa-chart-bar"></i> Statistiques
+        </button>
+      </div>
+
+      <div class="tab-content">
+        <div class="table-container" id="preventiveTab">
+          <table class="maintenance-table">
+            <thead>
+              <tr>
+                <th>Opération</th>
+                <th>État</th>
+                <th>Intervenant</th>
+                <th>Périodicité</th>
+                <th>Temps</th>
+                <th>Dates</th>
+                <th>Détails</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="maintenanceBody"></tbody>
+          </table>
+        </div>
+
+        <div class="table-container hidden" id="correctiveTab">
+          <table class="maintenance-table">
+            <thead>
+              <tr>
+                <th>Opération</th>
+                <th>État</th>
+                <th>Intervenant</th>
+                <th>Date correction</th>
+                <th>MTTR/MTRI</th>
+                <th>Détails</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="correctiveBody"></tbody>
+          </table>
+        </div>
+
+        <div class="table-container hidden" id="statisticsTab">
+          <div class="stats-container">
+            <div class="stats-header">
+              <h3><i class="fas fa-chart-pie"></i> Statistiques de la machine</h3>
+              <button class="btn btn-primary btn-sm" onclick="refreshStatistics()">
+                <i class="fas fa-sync-alt"></i> Actualiser
+              </button>
+            </div>
+            
+            <div class="stats-grid">
+              <div class="stat-card">
+                <div class="stat-icon"><i class="fas fa-chart-bar"></i></div>
+                <div class="stat-value" id="totalOperations">0</div>
+                <div class="stat-label">Total opérations</div>
+              </div>
+              
+              <div class="stat-card">
+                <div class="stat-icon"><i class="fas fa-shield-alt"></i></div>
+                <div class="stat-value" id="preventiveCount">0</div>
+                <div class="stat-label">Préventives</div>
+              </div>
+              
+              <div class="stat-card">
+                <div class="stat-icon"><i class="fas fa-wrench"></i></div>
+                <div class="stat-value" id="correctiveCount">0</div>
+                <div class="stat-label">Correctives</div>
+              </div>
+              
+              <div class="stat-card">
+                <div class="stat-icon"><i class="fas fa-stopwatch"></i></div>
+                <div class="stat-value" id="avgMttr">0h</div>
+                <div class="stat-label">MTTR moyen</div>
+              </div>
+            </div>
+            
+            <div class="charts-container">
+              <div class="chart-card">
+                <h4><i class="fas fa-chart-pie"></i> Répartition par type</h4>
+                <canvas id="typeChart" width="400" height="300"></canvas>
+              </div>
+              
+              <div class="chart-card">
+                <h4><i class="fas fa-chart-line"></i> Activité récente (7 jours)</h4>
+                <canvas id="recentActivityChart" width="400" height="300"></canvas>
+              </div>
+              
+              <div class="chart-card">
+                <h4><i class="fas fa-calendar-alt"></i> Évolution mensuelle</h4>
+                <canvas id="monthlyTrendChart" width="400" height="300"></canvas>
+              </div>
+              
+              <div class="chart-card">
+                <h4><i class="fas fa-history"></i> Top 5 opérations les plus longues</h4>
+                <canvas id="longestOpsChart" width="400" height="300"></canvas>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modales (toutes regroupées) -->
+  <div class="modal-overlay hidden" id="modalOverlay">
+    
+    <!-- Modal Ajouter machine -->
+    <div class="modal hidden" id="machineModal">
+      <div class="modal-header">
+        <h3 class="modal-title"><i class="fas fa-plus-circle"></i> Ajouter une machine</h3>
+        <button class="modal-close" id="closeMachineModalBtn">×</button>
+      </div>
+      <div class="modal-body">
+        <form id="machineForm">
+          <div class="form-group">
+            <label for="machineNameInput" class="form-label">Nom de la machine*</label>
+            <input type="text" id="machineNameInput" class="form-input" required>
+          </div>
+          <div class="form-group">
+            <label for="machineIdInput" class="form-label">ID/N°serie*</label>
+            <input type="text" id="machineIdInput" class="form-input" required>
+          </div>
+          <div class="form-actions">
+            <button type="button" class="btn btn-secondary" id="cancelMachineBtn">Annuler</button>
+            <button type="submit" class="btn btn-primary">Confirmer</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Modal Ajouter/Modifier Opération -->
+    <div class="modal hidden" id="operationModal">
+      <div class="modal-header">
+        <h3 class="modal-title" id="opModalTitle"><i class="fas fa-tasks"></i> Ajouter / Modifier une opération</h3>
+        <button class="modal-close" id="closeModalBtn">×</button>
+      </div>
+      <div class="modal-body">
+        <form id="operationForm">
+          <input type="hidden" id="operationIdInput" value="">
+          <div class="form-group">
+            <label for="opType">Type*</label>
+            <select id="opType" class="form-select" required>
+              <option value="preventive">Préventive</option>
+              <option value="corrective">Corrective</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="opName">Nom opération*</label>
+            <input type="text" id="opName" class="form-input" required>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="opState">État*</label>
+              <select id="opState" class="form-select" required>
+                <option>En marche</option>
+                <option>Arrêt</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="opIntervenant">Intervenant</label>
+              <input type="text" id="opIntervenant" class="form-input" placeholder="Nom intervenant (auto si opérateur)">
+            </div>          
+            <div class="form-group preventive-only">
+              <label for="opPeriodicity">Périodicité</label>
+              <select id="opPeriodicity" class="form-select">
+                <option>Quotidienne</option><option>Hebdomadaire</option><option>Mensuelle</option><option>Trimestrielle</option><option>Annuelle</option>
+              </select>
+            </div>
+            <div class="form-group preventive-only">
+              <label for="opDuration">Durée (heures)</label>
+              <input type="number" id="opDuration" class="form-input" min="1" value="24">
+            </div>
+          </div>
+
+          <div class="form-group preventive-only">
+            <label for="opLastIntervention">Dernière intervention</label>
+            <input type="text" id="opLastIntervention" class="form-input flatpickr-input" placeholder="JJ/MM/AAAA HH:MM">
+          </div>
+
+          <div class="form-group corrective-only" style="display:none">
+            <label for="opStopDate">Date d'arrêt machine</label>
+            <input type="text" id="opStopDate" class="form-input flatpickr-input" placeholder="JJ/MM/AAAA HH:MM">
+          </div>
+          <div class="form-group corrective-only" style="display:none">
+            <label for="opStartDate">Date début intervention</label>
+            <input type="text" id="opStartDate" class="form-input flatpickr-input" placeholder="JJ/MM/AAAA HH:MM">
+          </div>
+          <div class="form-group corrective-only" style="display:none">
+            <label for="opEndDate">Date fin intervention</label>
+            <input type="text" id="opEndDate" class="form-input flatpickr-input" placeholder="JJ/MM/AAAA HH:MM">
+          </div>
+
+          <div class="form-group">
+            <label for="opDetails">Matériels / détails (optionnel)</label>
+            <textarea id="opDetails" class="form-textarea"></textarea>
+          </div>
+
+          <div class="form-actions">
+            <button type="button" class="btn btn-secondary" id="cancelBtn">Annuler</button>
+            <button type="submit" class="btn btn-primary">Confirmer</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Modal Historique / Alerte -->
+    <div class="modal hidden" id="alertModal">
+      <div class="modal-header">
+        <h3 class="modal-title"><i class="fas fa-history"></i> Historique / Informations</h3>
+        <button class="modal-close" id="closeAlertBtn">×</button>
+      </div>
+      <div class="modal-body">
+        <div id="alertMessage"></div>
+        <div class="form-actions">
+          <button class="btn btn-primary" id="confirmAlertBtn">J'ai compris</button>
+        </div>
+      </div>
+    </div>
+
+  </div> <!-- fin .modal-overlay -->
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/flatpickr/4.6.13/flatpickr.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/flatpickr/4.6.13/l10n/fr.js"></script>
+  <script src="app.js"></script>
+
+  <script>
+    // Gestion des onglets
+    document.querySelectorAll('.tab-btn').forEach(button => {
+      button.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+        button.classList.add('active');
+        document.querySelectorAll('.tab-content > div').forEach(tab => tab.classList.add('hidden'));
+        const tabId = button.getAttribute('data-tab') + 'Tab';
+        document.getElementById(tabId).classList.remove('hidden');
+        
+        // Charger les statistiques quand l'onglet est activé
+        if (tabId === 'statisticsTab' && selectedMachineId) {
+          loadStatistics();
+        }
+      });
+    });
+
+    // Initialisation flatpickr
+    document.addEventListener('DOMContentLoaded', function() {
+      if (typeof flatpickr !== 'undefined') {
+        flatpickr.localize(flatpickr.l10ns.fr);
+        const opts = { 
+          dateFormat: "d/m/Y H:i", 
+          enableTime: true, 
+          time_24hr: true, 
+          allowInput: true,
+          locale: "fr"
+        };
+        flatpickr("#opLastIntervention", opts);
+        flatpickr("#opStopDate", opts);
+        flatpickr("#opStartDate", opts);
+        flatpickr("#opEndDate", opts);
+      }
+    });
+
+    // Fonction reset rôle
+    function resetRole() {
+      userRole = null;
+      document.getElementById('roleSelector').style.display = 'flex';
+      document.getElementById('maintenanceSection').classList.add('hidden');
+      document.getElementById('currentRoleIndicator').textContent = '';
+    }
+    window.resetRole = resetRole;
+    
+  </script>
+</body>
+</html>

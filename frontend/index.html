@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>GMA - Gestion Maintenance Avancée</title>
+  <link rel="stylesheet" href="landing.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="landing-nav">
+    <div class="nav-container">
+      <div class="nav-brand">
+        <i class="fas fa-cogs"></i>
+        <span>GMA</span>
+      </div>
+      <div class="nav-links">
+        <a href="#features" class="nav-link">Fonctionnalités</a>
+        <a href="#benefits" class="nav-link">Avantages</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </div>
+      <a href="app.html" class="btn btn-primary">
+        <i class="fas fa-sign-in-alt"></i> Connexion
+      </a>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero-section">
+    <div class="hero-container">
+      <div class="hero-content">
+        <h1 class="hero-title">
+          <span class="hero-subtitle">Solution Professionnelle de</span>
+          Gestion de Maintenance
+        </h1>
+        <p class="hero-description">
+          Optimisez la maintenance de vos machines industrielles avec notre solution complète. 
+          Réduction des temps d'arrêt, amélioration de la productivité et contrôle total sur vos équipements.
+        </p>
+        <div class="hero-actions">
+          <a href="app.html" class="btn btn-primary btn-lg">
+            <i class="fas fa-rocket"></i> Démarrer maintenant
+          </a>
+          <button class="btn btn-secondary btn-lg" onclick="scrollToFeatures()">
+            <i class="fas fa-info-circle"></i> En savoir plus
+          </button>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-item">
+            <div class="stat-number">99.8%</div>
+            <div class="stat-label">Disponibilité machines</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number">45%</div>
+            <div class="stat-label">Réduction des pannes</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number">24/7</div>
+            <div class="stat-label">Surveillance continue</div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="dashboard-preview">
+          <div class="preview-header">
+            <div class="preview-dots">
+              <span></span>
+              <span></span>
+              <span></span>
+            </div>
+          </div>
+          <div class="preview-content">
+            <div class="preview-chart"></div>
+            <div class="preview-stats">
+              <div class="preview-stat"></div>
+              <div class="preview-stat"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section class="features-section" id="features">
+    <div class="container">
+      <div class="section-header">
+        <h2>Fonctionnalités Avancées</h2>
+        <p>Découvrez les outils puissants qui transformeront votre gestion de maintenance</p>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">
+            <i class="fas fa-shield-alt"></i>
+          </div>
+          <h3>Maintenance Préventive</h3>
+          <p>Planifiez et suivez les interventions préventives avec des alertes automatiques et des historiques détaillés.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">
+            <i class="fas fa-wrench"></i>
+          </div>
+          <h3>Maintenance Corrective</h3>
+          <p>Gérez les interventions urgentes avec suivi du temps de réparation et analyse des causes racines.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">
+            <i class="fas fa-chart-line"></i>
+          </div>
+          <h3>Analytique Avancée</h3>
+          <p>Tableaux de bord interactifs avec indicateurs de performance et tendances prédictives.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">
+            <i class="fas fa-file-pdf"></i>
+          </div>
+          <h3>Rapports Automatisés</h3>
+          <p>Générez des rapports détaillés et des exports PDF pour la documentation et l'audit.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">
+            <i class="fas fa-mobile-alt"></i>
+          </div>
+          <h3>Interface Responsive</h3>
+          <p>Accédez à votre système depuis n'importe quel appareil, à tout moment.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">
+            <i class="fas fa-users-cog"></i>
+          </div>
+          <h3>Multi-utilisateurs</h3>
+          <p>Gestion des rôles et permissions pour une collaboration sécurisée.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Benefits Section -->
+  <section class="benefits-section" id="benefits">
+    <div class="container">
+      <div class="section-header">
+        <h2>Avantages Concrets</h2>
+        <p>Transformez votre maintenance en avantage compétitif</p>
+      </div>
+      <div class="benefits-content">
+        <div class="benefits-text">
+          <div class="benefit-item">
+            <i class="fas fa-money-bill-wave"></i>
+            <div>
+              <h4>Réduction des Coûts</h4>
+              <p>Jusqu'à 30% de réduction sur les coûts de maintenance</p>
+            </div>
+          </div>
+          <div class="benefit-item">
+            <i class="fas fa-clock"></i>
+            <div>
+              <h4>Gain de Temps</h4>
+              <p>Automatisation des processus de maintenance répétitifs</p>
+            </div>
+          </div>
+          <div class="benefit-item">
+            <i class="fas fa-chart-pie"></i>
+            <div>
+              <h4>Meilleure Prise de Décision</h4>
+              <p>Données en temps réel pour une gestion éclairée</p>
+            </div>
+          </div>
+          <div class="benefit-item">
+            <i class="fas fa-safety-first"></i>
+            <div>
+              <h4>Sécurité Améliorée</h4>
+              <p>Suivi strict des procédures et normes de sécurité</p>
+            </div>
+          </div>
+        </div>
+        <div class="benefits-visual">
+          <div class="metrics-display">
+            <div class="metric">
+              <div class="metric-value">-45%</div>
+              <div class="metric-label">Temps d'arrêt</div>
+            </div>
+            <div class="metric">
+              <div class="metric-value">+25%</div>
+              <div class="metric-label">Productivité</div>
+            </div>
+            <div class="metric">
+              <div class="metric-value">99.5%</div>
+              <div class="metric-label">Disponibilité</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials Section -->
+  <section class="testimonials-section">
+    <div class="container">
+      <div class="section-header">
+        <h2>Ils nous font confiance</h2>
+        <p>Découvrez les retours de nos clients satisfaits</p>
+      </div>
+      <div class="testimonials-grid">
+        <div class="testimonial-card">
+          <div class="testimonial-content">
+            <p>"Cette solution a révolutionné notre gestion de maintenance. Les temps d'arrêt ont été réduits de moitié."</p>
+          </div>
+          <div class="testimonial-author">
+            <div class="author-avatar">
+              <i class="fas fa-user"></i>
+            </div>
+            <div class="author-info">
+              <h4>Pierre Martin</h4>
+              <p>Directeur Maintenance, IndustrieMeca</p>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="testimonial-content">
+            <p>"L'interface est intuitive et les rapports automatisés nous font gagner un temps précieux chaque semaine."</p>
+          </div>
+          <div class="testimonial-author">
+            <div class="author-avatar">
+              <i class="fas fa-user"></i>
+            </div>
+            <div class="author-info">
+              <h4>Sophie Dubois</h4>
+              <p>Responsable Qualité, TechProd</p>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="testimonial-content">
+            <p>"La gestion des rôles et permissions nous permet de collaborer en toute sécurité avec nos équipes externes."</p>
+          </div>
+          <div class="testimonial-author">
+            <div class="author-avatar">
+              <i class="fas fa-user"></i>
+            </div>
+            <div class="author-info">
+              <h4>Michel Bernard</h4>
+              <p>Directeur d'Usine, AutoManufacture</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="cta-section">
+    <div class="container">
+      <div class="cta-content">
+        <h2>Prêt à transformer votre gestion de maintenance ?</h2>
+        <p>Rejoignez les entreprises qui ont déjà optimisé leurs processus</p>
+        <a href="app.html" class="btn btn-primary btn-xl">
+          <i class="fas fa-play"></i> Commencer gratuitement
+        </a>
+        <div class="cta-stats">
+          <div class="cta-stat">
+            <div class="stat-number">++</div>
+            <div class="stat-label">Machines gérées</div>
+          </div>
+          <div class="cta-stat">
+            <div class="stat-number">+</div>
+            <div class="stat-label">Clients satisfaits</div>
+          </div>
+          <div class="cta-stat">
+            <div class="stat-number">24/7</div>
+            <div class="stat-label">Support technique</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="landing-footer" id="contact">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-section">
+          <div class="footer-brand">
+            <i class="fas fa-cogs"></i>
+            <span>GMA</span>
+          </div>
+          <p>Solution professionnelle de gestion de maintenance pour l'industrie moderne.</p>
+          <div class="footer-social">
+            <a href="#"><i class="fab fa-linkedin"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-facebook"></i></a>
+          </div>
+        </div>
+        <div class="footer-section">
+          <h4>Solutions</h4>
+          <a href="#">Maintenance Préventive</a>
+          <a href="#">Maintenance Corrective</a>
+          <a href="#">Analytique Avancée</a>
+          <a href="#">Gestion des Stocks</a>
+        </div>
+        <div class="footer-section">
+          <h4>Entreprise</h4>
+          <a href="#">À propos</a>
+          <a href="#">Carrières</a>
+          <a href="#">Blog</a>
+          <a href="#">Contact</a>
+        </div>
+        <div class="footer-section">
+          <h4>Support</h4>
+          <a href="#">Centre d'aide</a>
+          <a href="#">Documentation</a>
+          <a href="#">Formations</a>
+          <a href="#">Contact support</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2024 GMA - Gestion Maintenance Avancée. Tous droits réservés.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Fonctions pour la page d'accueil
+    function scrollToFeatures() {
+      document.getElementById('features').scrollIntoView({ 
+        behavior: 'smooth' 
+      });
+    }
+
+    // Animation au défilement
+    document.addEventListener('DOMContentLoaded', function() {
+      const observerOptions = {
+        threshold: 0.1,
+        rootMargin: '0px 0px -50px 0px'
+      };
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.style.opacity = '1';
+            entry.target.style.transform = 'translateY(0)';
+          }
+        });
+      }, observerOptions);
+
+      // Observer les éléments à animer
+      document.querySelectorAll('.feature-card, .benefit-item, .testimonial-card').forEach(el => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(20px)';
+        el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+        observer.observe(el);
+      });
+    });
+  </script>
+</body>
+</html>
